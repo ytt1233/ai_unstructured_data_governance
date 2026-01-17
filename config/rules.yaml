@@ -1,0 +1,82 @@
+stages:
+  # ===== Ingestion Rules (V1 - Mandatory) =====
+  ingestion:
+    - rule_id: SUPPORTED_FILE_TYPE_CHECK
+      type: supported_file_types
+      severity: REJECT
+      supported_types: ["pdf", "markdown"]
+      is_fatal: true
+        
+
+    # =====PDF Rules=====
+    - rule_id: PDF_HEADER_CHECK
+      type: pdf_header 
+      severity: REJECT
+      applies_to:
+        file_type: pdf
+
+    - rule_id: PDF_EOF_CHECK
+      type: pdf_eof
+      severity: REJECT
+      applies_to:
+        file_type: pdf
+
+    - rule_id: PDF_EXTENSION_CHECK
+      type: file_extension
+      allowed_extensions: ['.pdf']
+      severity: INFO
+      applies_to:
+        file_type: pdf
+
+
+      # =====Markdown Rules=====
+    - rule_id: MD_EXTENSION_CHECK
+      type: file_extension
+      allowed_extensions: ['.md', '.markdown', '.mdown']
+      severity: REJECT
+      applies_to:
+        file_type: markdown
+
+  #   - rule_id: MD_FEATURE_CHECK
+  #     type: markdown_feature
+  #     min_features: 2
+  #     severity: REJECT
+
+  # # ===== Content Quality Rules (V1 - Mandatory) =====
+  content_quality:
+  #   - rule_id : GARBLED_TEXT_RATIO_CHECK
+  #     type: ggarbled_text_ratio
+  #     threshold: 0.005
+  #     severity: REJECT
+
+  #   - rule_id: HEADER_DETECTION_ACCURACY_CHECK
+  #     type: header_detection_accuracy
+  #     threshold: 0.9
+  #     severity: WARNING
+
+  #   - rule_id: HEADER_REMOVAL_RATIO_CHECK
+  #     type: header_removal_ratio
+  #     threshold: 0.9
+  #     severity: WARNING
+
+  #   - rule_id: FOOTER_REMOVAL_RATIO_CHECK
+  #     type: footer_removal_ratio
+  #     threshold: 0.95
+  #     severity: REJECT 
+
+    - rule_id: DOCUMENT_USABILITY_CHECK
+      type: document_usability
+      min_text_length: 100
+      severity: REJECT
+
+    - rule_id: PII_REMAINING_CHECK
+      type: pii_remaining
+      severity: REJECT
+
+  # # ===== AI Readiness Rules (V2 - Planned) =====
+  # # ai_readiness:
+  # #   - rule_id: AI_CHUNK_SEMANTIC_COHERENCE_CHECK
+  # #     type: chunk_semantic_coherence
+  # #     severity: WARNING
+  # #     enabled: false
+

@@ -1,0 +1,55 @@
+# =====================
+# Python
+# =====================
+__pycache__/
+*.py[cod]
+
+# =====================
+# Virtual Environment
+# =====================
+venv/
+.venv/
+
+# =====================
+# Logs & runtime outputs
+# =====================
+logs/
+*.log
+
+# =====================
+# Local data & inputs
+# =====================
+data/
+input_docs/
+
+# =====================
+# Local config (do not commit secrets)
+# =====================
+config.yaml
+config.local.yaml
+
+# =====================
+# IDE / OS
+# =====================
+.idea/
+.vscode/
+.DS_Store
+
+# ===============================
+# Data files 
+# ===============================
+*.json
+*.doc
+*.docx
+*.md
+!readme.md
+*.pdf
+!sample.pdf
+*.txt
+!requirements.txt
+*.ipynb
+
+# samples 目录：只上传 sample.pdf
+samples/*
+!samples/sample.pdf
+!samples/
