@@ -5,6 +5,11 @@ from .file_validators import FileExtensionValidator
 from .document_validators import DocumentUsageValidator
 from .content_validators import PiiRemainingValidator 
 from .system_validators import SupportedFileTypeValidator 
+# from .header_footer_check import HeaderRemovalRatioValidator
+from .header_footer_validators import HeaderFooterRemovalRatioValidator
+# from .table_structure_validators import TableStructurePreservation
+from .table_validator import TableCompletenessValidator
+
 class ValidatorFactory: 
     """
     Validator 工厂类
@@ -16,7 +21,12 @@ class ValidatorFactory:
         "pdf_eof": PDFEOFValidator,
         "file_extension": FileExtensionValidator,
         "document_usability": DocumentUsageValidator,
-        "pii_remaining": PiiRemainingValidator
+        "pii_remaining": PiiRemainingValidator,
+        "header_removal_ratio": HeaderFooterRemovalRatioValidator, 
+        "footer_removal_ratio": HeaderFooterRemovalRatioValidator,
+        "table_completeness": TableCompletenessValidator
+        # ,
+        # "FOOTER_REMOVAL_RATIO_CHECK": FooterRemovalRatioCheck,
     }
 
     @classmethod

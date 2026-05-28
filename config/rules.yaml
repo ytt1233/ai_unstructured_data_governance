@@ -4,7 +4,7 @@ stages:
     - rule_id: SUPPORTED_FILE_TYPE_CHECK
       type: supported_file_types
       severity: REJECT
-      supported_types: ["pdf", "markdown"]
+      supported_types: ["pdf", "markdown", "md", "mdown"]
       is_fatal: true
         
 
@@ -54,15 +54,43 @@ stages:
   #     threshold: 0.9
   #     severity: WARNING
 
-  #   - rule_id: HEADER_REMOVAL_RATIO_CHECK
-  #     type: header_removal_ratio
-  #     threshold: 0.9
-  #     severity: WARNING
+    # - rule_id: TABLE_STRUCTURE_PRESERVATION
+    #   type: table_structure_preservation
+    #   severity: WARNING
+    #   auto_fix: true
+    #   output_format: markdown
+    #   applies_to:
+    #     file_type: pdf
 
-  #   - rule_id: FOOTER_REMOVAL_RATIO_CHECK
-  #     type: footer_removal_ratio
-  #     threshold: 0.95
-  #     severity: REJECT 
+    - rule_id: TABLE_COMPLETENESS_CHECK
+      type: table_completeness
+      null_threshold: 0.5
+      min_rows: 2
+      min_cols: 2
+      pass_threshold: 0.8
+      severity: WARNING
+
+    - rule_id: HEADER_REMOVAL_RATIO_CHECK
+      type: header_removal_ratio
+      position: top
+      threshold: 0.8
+      severity: WARNING
+      lines_n : 1
+      auto_fix: true
+
+    - rule_id: FOOTER_REMOVAL_RATIO_CHECK
+      type: footer_removal_ratio
+      position: bottom
+      threshold: 0.8
+      severity: WARNING 
+      auto_fix: true
+
+    # - rule_id: HEADER_FOOTER_REMOVAL_RATIO_CHECK
+    #   type: header_footer_removal_ratio
+    #   threshold: 0.9
+    #   severity: WARNING
+    #   auto_fix: true
+    #   header_lines: 2
 
     - rule_id: DOCUMENT_USABILITY_CHECK
       type: document_usability

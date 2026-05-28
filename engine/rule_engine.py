@@ -39,8 +39,9 @@ class RuleEngine:
                 severity=rule['severity'],
                 config=rule 
             )
-        
+
             rule_result = validators.excute(document)
+            # print(f'rule_result:{rule_result}')
             rule_results.append(rule_result)
 
             #判断是否需要中断

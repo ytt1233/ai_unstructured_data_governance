@@ -1,0 +1,16 @@
+#定义metadata中允许的字段
+common_metadata:
+  - title
+  - source
+  - category
+  - create_time
+
+domain_metadata:
+  museum:
+    - dynasty
+    - artifact_type
+    - material
+
+  finance:
+    - stock_code
+    - report_type
